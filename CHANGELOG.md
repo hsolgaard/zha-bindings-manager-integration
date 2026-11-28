@@ -7,6 +7,7 @@ Bundles card 1.13.0. No changes to the integration itself.
 - **Devices tab:** choose which columns to show and their order (**Columns…**), with new columns such as firmware,
   quirk, LQI, RSSI, last seen, role, a battery device's parent router and lost bindings. The choice is saved in shared
   storage, so it's the same in every browser.
+- The firmware update server notice is one line, with **Details** for the rest.
 
 ## [1.12.0]
 
