@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.13.2]
+
+Bundles card 1.13.2: names no longer print on top of each other on the Map and the Floor Plan.
+
 ## [1.13.1]
 
 Bundles card 1.13.1: the Devices tab's Quirk column shows the quirk's name properly.
