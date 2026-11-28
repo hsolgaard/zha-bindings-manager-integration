@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.13.1]
+
+Bundles card 1.13.1: the Devices tab's Quirk column shows the quirk's name properly.
+
 ## [1.13.0]
 
 Bundles card 1.13.0. No changes to the integration itself.
