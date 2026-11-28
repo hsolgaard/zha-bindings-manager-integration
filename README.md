@@ -3,7 +3,7 @@
 The complete install of [ZHA Bindings Manager](https://github.com/hsolgaard/zha-bindings-manager): see and manage the direct Zigbee bindings in your Home Assistant ZHA network, on its own **ZHA Bindings** page in the sidebar.
 
 ![release](https://img.shields.io/github/v/release/hsolgaard/zha-bindings-manager-integration)
-![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5)
+![HACS](https://img.shields.io/badge/HACS-Default-41BDF5)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 **📖 [Read the guide](https://lab.solgaard.uk/zha-bindings-manager/)**: every feature, step-by-step how-tos, and help when something's wrong.
@@ -29,7 +29,7 @@ The integration delivers the full card (Map, Floor Plan, Bindings, Devices, Grou
 | **A ZHA Bindings sidebar page** | The card full-page, one click away. No dashboard to build, no YAML. Admins only. | |
 | **Shared storage** | Scans, floor plan, Map layout and settings saved in Home Assistant, the same on your phone, tablet and laptop. | [Options](https://lab.solgaard.uk/zha-bindings-manager/reference/options/) |
 | **Lost bindings** | A nightly check for bindings that vanished after a reset, re-pair or firmware update, with one-click put-back. | [Lost bindings](https://lab.solgaard.uk/zha-bindings-manager/features/lost-bindings/) |
-| **Settings backups** | Each device's settings saved, compared and restored, so a reset or re-pair loses nothing. | [Settings backups](https://lab.solgaard.uk/zha-bindings-manager/features/settings-backups/) |
+| **Settings backups** | Each device's own settings, groups and bindings saved and compared, so you can put them back after a reset or re-pair. Not the same as a Zigbee network backup. | [Settings backups](https://lab.solgaard.uk/zha-bindings-manager/features/settings-backups/) |
 | **Replace a device** | Move bindings, groups and settings to a replacement, after checking it can do the same job. | [Replace a device](https://lab.solgaard.uk/zha-bindings-manager/how-to/replace-a-device/) |
 | **Firmware update servers** | Spot a device that captures other devices' firmware update requests. | [Update servers](https://lab.solgaard.uk/zha-bindings-manager/features/ota-servers/) |
 | **Bindings on device pages** | A Bindings sensor and a Rescan button on each device's own Home Assistant page. | [Device pages](https://lab.solgaard.uk/zha-bindings-manager/features/device-pages/) |
@@ -48,6 +48,10 @@ Every one of these can be switched off under **Configure**.
 | Where your data is saved | In Home Assistant, the same everywhere (can be switched off) | Only in the browser you're using |
 | Sidebar page | Added automatically | Set up yourself with a dashboard |
 | Removed-device notices | Yes | No |
+| Lost bindings and automatic put-back | Yes | No |
+| Device configuration backups and restore | Yes | No |
+| Replace a device | Yes | No |
+| Bindings on device pages, logbook entries, Network tab | Yes | No |
 | After an update | Restart Home Assistant | Hard-refresh each browser |
 
 Choose the **integration** if you use Home Assistant on more than one device, or want the sidebar page without any setup. Choose the **card** if you'd rather not add an integration and are happy with per-browser data.
@@ -61,13 +65,12 @@ Choose the **integration** if you use Home Assistant on more than one device, or
 
 ### HACS — recommended
 
-The integration is not in the default HACS store yet, so add it as a custom repository first:
+The integration is in the default HACS store:
 
-1. Open **HACS → ⋮ → Custom repositories**.
-2. Add `https://github.com/hsolgaard/zha-bindings-manager-integration` with type **Integration**.
-3. Search HACS for **ZHA Bindings Manager** and open the entry of type **Integration** (not **ZHA Bindings Manager (card only)**, the Dashboard entry), then select **Download**.
-4. **Restart Home Assistant.**
-5. Go to **Settings → Devices & services → Add integration**, search for **ZHA Bindings Manager** and confirm. There's nothing to fill in.
+1. Open **HACS** and search for **ZHA Bindings Manager**.
+2. Open the entry of type **Integration** (not **ZHA Bindings Manager (card only)**, the Dashboard entry) and select **Download**.
+3. **Restart Home Assistant.**
+4. Go to **Settings → Devices & services → Add integration**, search for **ZHA Bindings Manager** and confirm. There's nothing to fill in.
 
 **ZHA Bindings** now appears in the sidebar.
 
@@ -78,7 +81,7 @@ The integration is not in the default HACS store yet, so add it as a custom repo
 
 1. Download the latest release and copy `custom_components/zha_bindings_manager/` into the `custom_components/` folder of your Home Assistant config directory.
 2. Restart Home Assistant.
-3. Add the integration as in step 5 above.
+3. Add the integration as in step 4 above.
 
 ### Updating
 
@@ -158,7 +161,6 @@ This integration used to be **ZHA Bindings Manager Backend**, in the `zha-bindin
 2. Your saved data stays exactly where it is, and the integration entry is renamed **ZHA Bindings Manager** automatically.
 3. **ZHA Bindings** appears in the sidebar.
 4. Follow [Installed the card from HACS too?](#installed-the-card-from-hacs-too) to remove the separate card.
-5. Optional tidy-up: in HACS, remove the old custom repository and add `https://github.com/hsolgaard/zha-bindings-manager-integration` instead.
 
 ## Limitations
 
