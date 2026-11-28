@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.3]
+
+Bundles card 1.13.3: the Advanced tab's note about the Groups tab reads as one sentence again.
+
+README: installation is straight from the default HACS store (no custom repository step), the card-or-integration
+table lists lost-binding recovery, device configuration backups and replace, and settings backups are described as a
+device's own settings, groups and bindings, not a Zigbee network backup.
+
 ## [1.13.2]
 
 Bundles card 1.13.2: names no longer print on top of each other on the Map and the Floor Plan.
