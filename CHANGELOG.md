@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.13.4]
+
+Bundles card 1.13.4: a **Guide** link at the top right of the ZHA Bindings page opens the guide's page for the tab
+you're on, and the page's title now reads **ZHA Bindings Manager**. The sidebar entry keeps its shorter name.
+
 ## [1.13.3]
 
 Bundles card 1.13.3: the Advanced tab's note about the Groups tab reads as one sentence again.
