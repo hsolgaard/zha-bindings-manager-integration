@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.13.5]
+
+Bundles card 1.13.5: firmware comparison ("New capabilities since your version" and the Capability Explorer's
+Compare firmware) matches commands by number instead of name, so commands recorded under an older name no longer look
+new, and "differs by firmware" only compares the same endpoint.
+
 ## [1.13.4]
 
 Bundles card 1.13.4: a **Guide** link at the top right of the ZHA Bindings page opens the guide's page for the tab
