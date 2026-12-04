@@ -47,7 +47,7 @@ from .const import (
 from .bindings import norm_ieee, sanitize_stored_bindings
 from .card_frontend import bundled_card_version
 from .options import current_options
-from .installation import async_installation_id, environment
+from .installation import async_environment, async_installation_id
 
 
 def _now_iso() -> str:
@@ -155,7 +155,7 @@ async def websocket_get_capabilities(
             "lqi_thresholds": {"good": opts[OPT_LQI_GOOD], "weak": opts[OPT_LQI_WEAK]},
             # 1.14.0: for community submissions (schema 2).
             "installation_id": await async_installation_id(hass),
-            "environment": environment(hass),
+            "environment": await async_environment(hass),
         },
     )
 
