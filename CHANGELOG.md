@@ -1,35 +1,23 @@
 # Changelog
 
-## [1.14.0b3]
-
-### Fixed
-
-- **"Detected blocking call … inside the event loop" warnings in the log** from 1.14.0b1. Reading zigpy's version
-  touched the disk while Home Assistant was busy; it's now read once in the background. Bundles card 1.14.0b3.
-
-## [1.14.0b2]
-
-### Fixed
-
-- **The coordinator's firmware was blank in shared results.** Home Assistant doesn't keep it in the device registry,
-  so the integration now reads it from zigpy (from memory; nothing is sent to the radio). Bundles card 1.14.0b2.
-
-## [1.14.0b1]
+## [1.14.0]
 
 ### Added
 
 - **An installation ID for community submissions.** A random code, made once and kept in Home Assistant's storage,
   that the card adds to anything you choose to share with the zigbee-capabilities database. It only links your own
   submissions together, so the database can count homes instead of submissions. It isn't based on any address.
-- **What your system runs on, for shared results:** Home Assistant and zigpy versions and the radio type. Network
-  settings (keys, channel, PAN ID) are never read.
+- **What your system runs on, for shared results:** Home Assistant and zigpy versions, the radio type and the
+  coordinator's firmware (read from zigpy, as Home Assistant doesn't keep it). Network settings (keys, channel, PAN
+  ID) are never read.
 - **Address changes and missed presses** now also count every press made after a light's address changed, not just
   the missed ones, so a shared network report can show whether a changed address makes a miss more likely.
 
 ### Changed
 
-- Bundles card 1.14.0b1: shared scans include firmware even when the device couldn't be read, plus device facts and
-  a binding summary (makes and models only); the Capability Explorer shows evidence as counts instead of stars.
+- Bundles card 1.14.0: shared scans include firmware even when the device couldn't be read, plus device facts and
+  a binding summary (makes and models only); the Capability Explorer shows evidence as counts instead of stars;
+  the coordinator is no longer offered a scan that can only time out.
 
 ## [1.13.5]
 
