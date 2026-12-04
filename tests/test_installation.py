@@ -26,3 +26,23 @@ async def test_capabilities_carry_a_stable_installation_id_and_environment(hass,
     hass.data[DOMAIN].pop("installation_id")
     await client.send_json({"id": 3, "type": f"{DOMAIN}/get_capabilities"})
     assert (await client.receive_json())["result"]["installation_id"] == first["installation_id"]
+
+
+def test_coordinator_firmware_is_blank_without_zha(hass):
+    from custom_components.zha_bindings_manager.installation import coordinator_firmware
+
+    assert coordinator_firmware(hass) == ""
+
+
+def test_coordinator_firmware_from_zigpy(hass, monkeypatch):
+    import sys
+    from types import ModuleType, SimpleNamespace
+
+    from custom_components.zha_bindings_manager.installation import coordinator_firmware
+
+    hass.config.components.add("zha")
+    app = SimpleNamespace(state=SimpleNamespace(node_info=SimpleNamespace(version="7.4.4.0 build 0")))
+    helpers = ModuleType("homeassistant.components.zha.helpers")
+    helpers.get_zha_gateway = lambda h: SimpleNamespace(application_controller=app)
+    monkeypatch.setitem(sys.modules, "homeassistant.components.zha.helpers", helpers)
+    assert coordinator_firmware(hass) == "7.4.4.0 build 0"

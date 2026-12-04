@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0b2]
+
+### Fixed
+
+- **The coordinator's firmware was blank in shared results.** Home Assistant doesn't keep it in the device registry,
+  so the integration now reads it from zigpy (from memory; nothing is sent to the radio). Bundles card 1.14.0b2.
+
 ## [1.14.0b1]
 
 ### Added
