@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0b3]
+
+### Fixed
+
+- **"Detected blocking call … inside the event loop" warnings in the log** from 1.14.0b1. Reading zigpy's version
+  touched the disk while Home Assistant was busy; it's now read once in the background. Bundles card 1.14.0b3.
+
 ## [1.14.0b2]
 
 ### Fixed

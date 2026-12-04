@@ -54,9 +54,25 @@ def _package_version(name: str) -> str:
         return ""
 
 
-def environment(hass: HomeAssistant) -> dict[str, str]:
-    """Home Assistant and zigpy versions and the radio type. The network's
-    settings (keys, channel, PAN ID) are never read."""
+async def async_zigpy_version(hass: HomeAssistant) -> str:
+    """zigpy's version, read once in the executor: reading package metadata
+    touches the disk, which Home Assistant doesn't allow in the event loop
+    (1.14.0b3)."""
+    data = hass.data.setdefault(DOMAIN, {})
+    if "zigpy_version" not in data:
+        data["zigpy_version"] = await hass.async_add_executor_job(_package_version, "zigpy")
+    return data["zigpy_version"]
+
+
+async def async_environment(hass: HomeAssistant) -> dict[str, str]:
+    """Home Assistant and zigpy versions, radio type and coordinator firmware.
+    The network's settings (keys, channel, PAN ID) are never read."""
+    return {**environment(hass, zigpy_version=await async_zigpy_version(hass))}
+
+
+def environment(hass: HomeAssistant, zigpy_version: str = "") -> dict[str, str]:
+    """Everything but zigpy's version is read from memory, so this is safe in
+    the event loop; pass zigpy_version from async_zigpy_version()."""
     radio = ""
     for entry in hass.config_entries.async_entries("zha"):
         value = entry.data.get("radio_type") if hasattr(entry.data, "get") else None
@@ -65,7 +81,7 @@ def environment(hass: HomeAssistant) -> dict[str, str]:
             break
     return {
         "ha_version": HA_VERSION,
-        "zigpy_version": _package_version("zigpy"),
+        "zigpy_version": zigpy_version,
         "radio_type": radio,
         "coordinator_firmware": coordinator_firmware(hass),
     }

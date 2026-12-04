@@ -18,6 +18,7 @@ async def test_capabilities_carry_a_stable_installation_id_and_environment(hass,
     assert valid_id(first["installation_id"])
     assert first["environment"]["radio_type"] == "ezsp"
     assert first["environment"]["ha_version"]
+    assert first["environment"]["zigpy_version"]  # read in the executor, not the event loop
     assert "/dev/" not in str(first["environment"])  # nothing about the network's setup
 
     # The same ID every time, and after a restart (it's kept in storage).
