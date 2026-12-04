@@ -20,6 +20,8 @@ nothing to any device.
   whether the binding was still in the remote's last read table.
 - Kept in .storage/zha_bindings_manager/evidence: 90 days of address changes
   (always the latest), the last MAX_MISSES missed presses.
+- 1.14.0: each pair also counts presses_after_change (the light's address
+  differed from when it last followed a press) and missed_after_change.
 """
 from __future__ import annotations
 
@@ -236,7 +238,18 @@ class Evidence:
                 result = outcome(wanted, self.hass.states.get(eid), pressed_at)
                 key = f"{remote}|{t_ieee}|{t_ep}"
                 pair = self.pairs.setdefault(key, {"presses": 0, "followed": 0, "missed": 0, "last_ok_at": None, "last_ok_nwk": None})
+                pair.setdefault("presses_after_change", 0)
+                pair.setdefault("missed_after_change", 0)
                 pair["presses"] += 1
+                # 1.14.0: was the light's address different from when it last
+                # followed a press? Counting every such press, not only the
+                # missed ones, gives misses after a change a denominator.
+                nwk_check = self._current_nwk(t_ieee)
+                after_change = bool(pair.get("last_ok_nwk") and nwk_check and pair["last_ok_nwk"] != nwk_check)
+                if after_change:
+                    pair["presses_after_change"] += 1
+                    if result == "missed":
+                        pair["missed_after_change"] += 1
                 if result == "followed":
                     pair["followed"] += 1
                     pair["last_ok_at"], pair["last_ok_nwk"] = at, self._current_nwk(t_ieee)

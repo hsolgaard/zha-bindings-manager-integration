@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.14.0b1]
+
+### Added
+
+- **An installation ID for community submissions.** A random code, made once and kept in Home Assistant's storage,
+  that the card adds to anything you choose to share with the zigbee-capabilities database. It only links your own
+  submissions together, so the database can count homes instead of submissions. It isn't based on any address.
+- **What your system runs on, for shared results:** Home Assistant and zigpy versions and the radio type. Network
+  settings (keys, channel, PAN ID) are never read.
+- **Address changes and missed presses** now also count every press made after a light's address changed, not just
+  the missed ones, so a shared network report can show whether a changed address makes a miss more likely.
+
+### Changed
+
+- Bundles card 1.14.0b1: shared scans include firmware even when the device couldn't be read, plus device facts and
+  a binding summary (makes and models only); the Capability Explorer shows evidence as counts instead of stars.
+
 ## [1.13.5]
 
 Bundles card 1.13.5: firmware comparison ("New capabilities since your version" and the Capability Explorer's

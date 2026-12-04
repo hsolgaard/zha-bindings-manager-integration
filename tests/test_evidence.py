@@ -70,6 +70,9 @@ async def test_records_addresses_and_ties_a_missed_press_to_an_address_change(se
     assert miss["light"] == L and miss["nwk_now"] == "0x5c3d" and miss["nwk_at_last_ok"] == "0x1a2b"
     assert miss["address_changed_since_last_ok"] is True and miss["binding_in_last_read"] is True
     assert [c["seen"] for c in miss["changes_since_last_ok"]] == ["joined"]
+    # 1.14.0: the press after the change is counted as such, so misses after a
+    # change have a denominator; the first press (no change) isn't.
+    assert pair["presses"] == 2 and pair["presses_after_change"] == 1 and pair["missed_after_change"] == 1
     client = await hass_ws_client(hass)
     await client.send_json({"id": 1, "type": f"{DOMAIN}/evidence_get"})
     res = (await client.receive_json())["result"]
