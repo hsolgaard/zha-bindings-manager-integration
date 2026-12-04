@@ -106,6 +106,7 @@ async def test_capabilities_report_versions_and_features(hass: HomeAssistant, ha
         "direct_unbind": True,
         "settings_backup": True,
         "ota_server": True,
+        "evidence_after_change": True,
     }
 
 
