@@ -63,4 +63,26 @@ def environment(hass: HomeAssistant) -> dict[str, str]:
         if isinstance(value, str):
             radio = value
             break
-    return {"ha_version": HA_VERSION, "zigpy_version": _package_version("zigpy"), "radio_type": radio}
+    return {
+        "ha_version": HA_VERSION,
+        "zigpy_version": _package_version("zigpy"),
+        "radio_type": radio,
+        "coordinator_firmware": coordinator_firmware(hass),
+    }
+
+
+def coordinator_firmware(hass: HomeAssistant) -> str:
+    """The coordinator's firmware as the radio reports it to zigpy (1.14.0b2).
+    Home Assistant's device registry has no firmware for the coordinator, so
+    shared results showed it blank. Read from memory; nothing is sent to the
+    radio."""
+    if "zha" not in hass.config.components:
+        return ""
+    try:
+        from homeassistant.components.zha.helpers import get_zha_gateway  # type: ignore
+
+        app = get_zha_gateway(hass).application_controller
+        version = app.state.node_info.version
+    except Exception:  # noqa: BLE001 - internal ZHA/zigpy API, best effort
+        return ""
+    return str(version).strip()[:60] if version else ""
