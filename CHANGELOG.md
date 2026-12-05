@@ -1,12 +1,17 @@
 # Changelog
 
-## [Unreleased]
+## [1.15.0b1]
 
 ### Added
 
 - **Also watch bindings to the coordinator** (Configure, off by default). Counts a device's bindings to the
   coordinator, the ones that send its readings and presses to Home Assistant, so you're told when one goes missing.
   Switching it off forgets them again, lost ones included.
+
+### Changed
+
+- Bundles card 1.15.0b1: the Advanced tab's cluster list follows the target, and Check and share capabilities
+  scrolls its steps into view.
 
 ## [1.14.0]
 
