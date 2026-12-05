@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Also watch bindings to the coordinator** (Configure, off by default). Counts a device's bindings to the
+  coordinator, the ones that send its readings and presses to Home Assistant, so you're told when one goes missing.
+  Switching it off forgets them again, lost ones included.
+
 ## [1.14.0]
 
 ### Added

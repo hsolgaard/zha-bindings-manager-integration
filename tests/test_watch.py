@@ -415,3 +415,46 @@ async def test_a_device_added_for_the_first_time_is_not_re_paired(setup):
     hass, watch, _ = setup
     watch.device_added(P)
     assert "repaired" not in watch.tracked.get(P, {})
+
+
+async def _setup_coordinator_option(hass, hass_storage, on: bool):
+    from custom_components.zha_bindings_manager.const import OPT_WATCH_COORDINATOR
+
+    hass_storage[STORAGE_KEY] = _card_state({R: [_b(R, 0x20, C), _b(R, 6, L)], L: [_b(L, 6, C)], P: [_b(P, 6, C)]})
+    _zha_devices(hass)
+    state = {"table": _table((0x20, C), (6, L))}
+
+    async def binds_get(call):
+        return state["table"]
+
+    hass.services.async_register("zha_toolkit", "binds_get", binds_get, supports_response=SupportsResponse.ONLY)
+    assert await async_setup_component(hass, "repairs", {})
+    entry = MockConfigEntry(domain=DOMAIN, title=TITLE, options={OPT_WATCH: True, OPT_WATCH_COORDINATOR: on})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    watch = get_watch(hass)
+    watch.pause = 0
+    return entry, watch, state
+
+
+async def test_coordinator_bindings_ignored_by_default(hass: HomeAssistant, hass_storage):
+    _entry, watch, state = await _setup_coordinator_option(hass, hass_storage, False)
+    state["table"] = _table((6, L))
+    assert await watch.async_check_device(R, "check") == []
+
+
+async def test_coordinator_option_watches_and_unwatches(hass: HomeAssistant, hass_storage):
+    from custom_components.zha_bindings_manager.const import OPT_WATCH_COORDINATOR
+
+    entry, watch, state = await _setup_coordinator_option(hass, hass_storage, True)
+    assert identity_key(_b(R, 0x20, C)) in watch.tracked[R]["expected"]
+    state["table"] = _table((6, L))
+    lost = await watch.async_check_device(R, "check")
+    assert [b["clusterId"] for b in lost] == [0x20]
+    # Switching it off forgets bindings to the coordinator, lost ones included.
+    hass.config_entries.async_update_entry(entry, options={OPT_WATCH: True, OPT_WATCH_COORDINATOR: False})
+    await hass.async_block_till_done()
+    watch = get_watch(hass)
+    assert watch.lost(R) == []
+    assert identity_key(_b(R, 0x20, C)) not in watch.tracked[R]["expected"]
