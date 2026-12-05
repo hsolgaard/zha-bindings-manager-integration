@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.15.0b1]
+## [1.15.0]
 
 ### Added
 
@@ -10,7 +10,7 @@
 
 ### Changed
 
-- Bundles card 1.15.0b1: the Advanced tab's cluster list follows the target, Check and share capabilities scrolls
+- Bundles card 1.15.0: the Advanced tab's cluster list follows the target, Check and share capabilities scrolls
   its steps into view, the Map's filter boxes follow the saved filters after a reload, and shared storage no longer
   lets one browser undo another's changes.
 
