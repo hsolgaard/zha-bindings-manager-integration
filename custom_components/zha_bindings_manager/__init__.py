@@ -29,7 +29,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import CoreState, Event, HomeAssistant
 
-from .const import DOMAIN, OLD_TITLE, OPT_DEVICE_PAGE, OPT_EVIDENCE, OPT_EXPERIMENTAL, OPT_LOGBOOK, OPT_REMOVAL_NOTICES, OPT_WATCH, PLATFORMS, TITLE
+from .const import DOMAIN, OLD_TITLE, OPT_DEVICE_PAGE, OPT_EVIDENCE, OPT_EXPERIMENTAL, OPT_LOGBOOK, OPT_REMOVAL_NOTICES, OPT_WATCH, OPT_WATCH_COORDINATOR, PLATFORMS, TITLE
 from .device_bindings import DeviceBindings
 from .duplicate_check import async_check_card_installed_twice
 from .card_frontend import async_setup_frontend, async_unload_frontend
@@ -89,6 +89,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             from .watch import BindingWatch
 
             watch = BindingWatch(hass, device_bindings)
+            watch.watch_coordinator = bool(options[OPT_WATCH_COORDINATOR])
             await watch.async_load()
             domain_data["watch"] = watch
             entry.async_on_unload(watch.async_start())

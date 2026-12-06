@@ -54,7 +54,7 @@ async def test_defaults_register_panel_not_extra_js(hass: HomeAssistant):
     assert panel.sidebar_title == "ZHA Bindings"
     cfg = panel.config["_panel_custom"]
     assert cfg["name"] == "zha-bindings-manager-panel"
-    assert cfg["module_url"] == f"{CARD_URL}?v={BACKEND_VERSION}"
+    assert cfg["module_url"].startswith(f"{CARD_URL}?v={BACKEND_VERSION}-")
     assert not any(CARD_URL in u for u in _extra_js(hass))
 
 
@@ -63,7 +63,7 @@ async def test_options_switch_panel_off_and_load_everywhere_on(hass: HomeAssista
     hass.config_entries.async_update_entry(entry, options={"sidebar_panel": False, "load_card_everywhere": True})
     await hass.async_block_till_done()
     assert PANEL_URL_PATH not in _panels(hass)
-    assert f"{CARD_URL}?v={BACKEND_VERSION}" in _extra_js(hass)
+    assert any(u.startswith(f"{CARD_URL}?v={BACKEND_VERSION}-") for u in _extra_js(hass))
     # And back again, cleanly.
     hass.config_entries.async_update_entry(entry, options={"sidebar_panel": True, "load_card_everywhere": False})
     await hass.async_block_till_done()
@@ -115,7 +115,7 @@ async def test_options_flow_shows_and_saves_switches(hass: HomeAssistant):
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] == "form"
     keys = {str(k) for k in result["data_schema"].schema}
-    assert keys == {"sidebar_panel", "load_card_everywhere", "shared_storage", "removal_notices", "device_page_bindings", "binding_watch", "logbook_attribution", "record_evidence", "experimental_features", "lqi_good", "lqi_weak", "reset_lqi"}
+    assert keys == {"sidebar_panel", "load_card_everywhere", "shared_storage", "removal_notices", "device_page_bindings", "binding_watch", "watch_coordinator_bindings", "logbook_attribution", "record_evidence", "experimental_features", "lqi_good", "lqi_weak", "reset_lqi"}
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
         {"sidebar_panel": True, "load_card_everywhere": False, "shared_storage": True, "removal_notices": False, "device_page_bindings": True, "binding_watch": False, "logbook_attribution": False},

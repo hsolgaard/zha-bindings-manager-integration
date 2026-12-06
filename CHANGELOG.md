@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.16.0]
+
+### Changed
+
+- Bundles card 1.16.0: firmware updates, should I install it? When Home Assistant offers a firmware update for a
+  device, the card says so (a notice, an Update column on the Devices tab, the device's side panel and the endpoints
+  view) and shows what the community database found the update changes, from scans of both versions, plus what
+  Zigbee2MQTT says it adds, marked as not yet confirmed by an owner.
+
+## [1.15.0]
+
+### Added
+
+- **Also watch bindings to the coordinator** (Configure, off by default). Counts a device's bindings to the
+  coordinator, the ones that send its readings and presses to Home Assistant, so you're told when one goes missing.
+  Switching it off forgets them again, lost ones included.
+
+### Changed
+
+- The card's address now includes a short hash of the file, so browsers fetch a rebuilt card even when its version
+  number hasn't changed.
+- Bundles card 1.15.0: the Advanced tab's cluster list follows the target, Check and share capabilities scrolls
+  its steps into view, the Map's filter boxes follow the saved filters after a reload, and shared storage no longer
+  lets one browser undo another's changes.
+
 ## [1.14.0]
 
 ### Added
