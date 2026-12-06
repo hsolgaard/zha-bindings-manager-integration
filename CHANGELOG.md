@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.16.0]
+
+### Changed
+
+- Bundles card 1.16.0: firmware updates, should I install it? When Home Assistant offers a firmware update for a
+  device, the card says so (a notice, an Update column on the Devices tab, the device's side panel and the endpoints
+  view) and shows what the community database found the update changes, from scans of both versions, plus what
+  Zigbee2MQTT says it adds, marked as not yet confirmed by an owner.
+
 ## [1.15.0]
 
 ### Added
