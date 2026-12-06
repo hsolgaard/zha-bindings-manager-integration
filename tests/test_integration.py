@@ -54,7 +54,7 @@ async def test_defaults_register_panel_not_extra_js(hass: HomeAssistant):
     assert panel.sidebar_title == "ZHA Bindings"
     cfg = panel.config["_panel_custom"]
     assert cfg["name"] == "zha-bindings-manager-panel"
-    assert cfg["module_url"] == f"{CARD_URL}?v={BACKEND_VERSION}"
+    assert cfg["module_url"].startswith(f"{CARD_URL}?v={BACKEND_VERSION}-")
     assert not any(CARD_URL in u for u in _extra_js(hass))
 
 
@@ -63,7 +63,7 @@ async def test_options_switch_panel_off_and_load_everywhere_on(hass: HomeAssista
     hass.config_entries.async_update_entry(entry, options={"sidebar_panel": False, "load_card_everywhere": True})
     await hass.async_block_till_done()
     assert PANEL_URL_PATH not in _panels(hass)
-    assert f"{CARD_URL}?v={BACKEND_VERSION}" in _extra_js(hass)
+    assert any(u.startswith(f"{CARD_URL}?v={BACKEND_VERSION}-") for u in _extra_js(hass))
     # And back again, cleanly.
     hass.config_entries.async_update_entry(entry, options={"sidebar_panel": True, "load_card_everywhere": False})
     await hass.async_block_till_done()

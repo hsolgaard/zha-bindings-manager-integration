@@ -10,6 +10,8 @@
 
 ### Changed
 
+- The card's address now includes a short hash of the file, so browsers fetch a rebuilt card even when its version
+  number hasn't changed.
 - Bundles card 1.15.0: the Advanced tab's cluster list follows the target, Check and share capabilities scrolls
   its steps into view, the Map's filter boxes follow the saved filters after a reload, and shared storage no longer
   lets one browser undo another's changes.
