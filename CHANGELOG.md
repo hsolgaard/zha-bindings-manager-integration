@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.18.3]
+
+### Fixed
+
+- Bundles card 1.18.3: sharing bindings takes one click on Review, long reports are copied reliably (copy, then open the
+  issue), and the finished screen can copy the report again.
+
 ## [1.18.2]
 
 ### Fixed
