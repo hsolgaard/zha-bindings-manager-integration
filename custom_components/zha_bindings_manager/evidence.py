@@ -125,10 +125,24 @@ class Evidence:
         self.pairs = stored.get("pairs") or {}
         self.misses = stored.get("misses") or []
         self.started_at = stored.get("started_at") or self.started_at
+        # Before 1.18.4 a device's setting switch (such as Detach relay) could
+        # be watched instead of its light or switch, so presses counted as
+        # missed. Start the press counts again, once.
+        if stored and not stored.get("settings_fix"):
+            self.pairs = {}
+            self.misses = []
+            self._save()
 
     def _save(self) -> None:
         self._store.async_delay_save(
-            lambda: {"addresses": self.addresses, "pairs": self.pairs, "misses": self.misses, "started_at": self.started_at}, 5
+            lambda: {
+                "addresses": self.addresses,
+                "pairs": self.pairs,
+                "misses": self.misses,
+                "started_at": self.started_at,
+                "settings_fix": True,
+            },
+            5,
         )
 
     # --- short addresses -------------------------------------------------------------

@@ -84,13 +84,18 @@ def missed(wanted: str, after: State | None, pressed_at) -> bool:
 
 def entity_for(hass: HomeAssistant, device_id: str | None, ieee: str, endpoint: int) -> str | None:
     """The light or switch entity of a ZHA device endpoint. ZHA unique ids
-    start with "<ieee>-<endpoint>"."""
+    start with "<ieee>-<endpoint>".
+
+    Settings ZHA exposes as switches (Detach relay, Network LED…) carry an
+    entity category and share the endpoint's prefix, so they're left out
+    (1.18.4): picking one meant watching a setting that never changes, and
+    the fallback could have switched it."""
     if not device_id:
         return None
     reg = er.async_get(hass)
     best = None
     for ent in er.async_entries_for_device(reg, device_id):
-        if ent.domain not in DOMAINS or ent.disabled_by:
+        if ent.domain not in DOMAINS or ent.disabled_by or ent.entity_category:
             continue
         uid = str(ent.unique_id or "")
         if not uid.lower().startswith(ieee.lower()):

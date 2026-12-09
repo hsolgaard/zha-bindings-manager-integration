@@ -3,7 +3,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.zha_bindings_manager.const import DOMAIN
-from custom_components.zha_bindings_manager.fallback import direct_targets, wanted_state
+from custom_components.zha_bindings_manager.fallback import direct_targets, entity_for, wanted_state
 
 from .test_device_page import C, L, R, _b, _zha_device
 from .test_watch import setup  # noqa: F401 - fixture
@@ -79,3 +79,15 @@ def _table_without_light():
     from .test_watch import _table
 
     return _table((0x20, C))
+
+
+async def test_a_setting_switch_on_the_endpoint_is_never_the_one_watched(setup):
+    """A ZBMINIR2's Detach relay switch shares its relay's unique id prefix."""
+    hass, watch, state = setup
+    dev = _zha_device(hass, L)
+    reg = er.async_get(hass)
+    reg.async_get_or_create(
+        "switch", "zha", f"{L}-1-64529-detach_relay", device_id=dev.id, suggested_object_id="detach", entity_category=er.EntityCategory.CONFIG
+    )
+    reg.async_get_or_create("switch", "zha", f"{L}-1", device_id=dev.id, suggested_object_id="flood")
+    assert entity_for(hass, dev.id, L, 1) == "switch.flood"
