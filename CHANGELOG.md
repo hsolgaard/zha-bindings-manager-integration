@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.18.0]
+
+### Changed
+
+- Bundles card 1.18.0: sharing a binding now records each device's setup (quirk and settings such as detach relay), shared
+  bindings can be changed or removed, there's no default answer, and a summary and a check against what was watched
+  come before sharing.
+
 ## [1.17.1]
 
 ### Changed
