@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.18.6]
+
+### Fixed
+
+- Bundles card 1.18.6: when sharing bindings, each answer lines up with its binding.
+
 ## [1.18.5]
 
 ### Added
