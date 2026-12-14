@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.20.0]
+
+### Added
+
+- Bundles card 1.20.0: *You could help the Zigbee community* on the Devices tab. Testing requests from the community
+  database are matched against your own devices, firmware and bindings, in your browser, leaving out anything your
+  home already counts towards or that would need a device you don't have. Your device list and installation ID aren't
+  sent anywhere. (1.20.0b1 to b3, now released.)
+
 ## [1.20.0b3]
 
 ### Fixed
