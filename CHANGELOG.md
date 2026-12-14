@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.0b3]
+
+### Fixed
+
+- Bundles card 1.20.0b3: *Help the community* only suggests a test about two devices when you have both, not when you
+  have just one of them.
+
 ## [1.20.0b2]
 
 ### Fixed
