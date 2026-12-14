@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.20.0b2]
+
+### Fixed
+
+- Bundles card 1.20.0b2: *Help the community* leaves out requests your home already counts towards, so it doesn't ask
+  you to share a result you've already shared. Your installation ID isn't sent or shown: the card compares a one-way
+  tag of it with the tags the community database lists.
+
 ## [1.20.0b1]
 
 ### Added
