@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.20.0b1]
+
+### Added
+
+- Bundles card 1.20.0b1: *You could help the Zigbee community* on the Devices tab. The community database's testing
+  requests (a pair that works in only one home, a binding nobody has tried, results that disagree, a manufacturer's
+  promised change) are matched against your own devices, firmware and bindings, in your browser, and shown as one
+  line when some match. Each opens the request's page; *Show the binding* takes you to it, where *Share result* is;
+  *Not for me* hides it. Your device list isn't sent anywhere.
+
 ## [1.19.0]
 
 ### Changed

@@ -11,5 +11,5 @@
   "issue_tracker": "https://github.com/hsolgaard/zha-bindings-manager-integration/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.19.0"
+  "version": "1.20.0b1"
 }
