@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.20.1]
+
+### Fixed
+
+- Bundles card 1.20.1: sharing a technical binding (Identify, firmware updates or poll control only) no longer asks
+  "Does it work?". It's shared as accepted, and the community database doesn't count it as working. A testing
+  request whose *what to test* repeats its question is shown once.
+- The daily "Update bundled card" job no longer offers an older card while a beta is bundled, and closes a pull
+  request of its own that has gone out of date.
+
 ## [1.20.0]
 
 ### Added

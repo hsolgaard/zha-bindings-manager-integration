@@ -1,5 +1,7 @@
 # Opens a pull request "Update bundled card to vX.Y.Z" when a newer card
-# release exists in hsolgaard/zha-bindings-manager.
+# release exists in hsolgaard/zha-bindings-manager. Never an older one: while
+# a beta is bundled, the latest (non-beta) release is older and is skipped,
+# and a pull request left open from before is closed.
 #
 # The card and this integration share one version number, so the PR also
 # sets this integration's version to match (manifest.json and
@@ -42,14 +44,40 @@ jobs:
           version="${tag#v}"
           current="$(python3 -c 'import json;print(json.load(open("custom_components/zha_bindings_manager/frontend/card_version.json"))["card_version"])')"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if [ "$version" = "$current" ]; then
-            echo "Bundled card is already $current."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "Bundled card $current, card release $version."
+          # Only ever forwards. "Latest release" leaves out betas, so while a
+          # beta is bundled the latest release is older; that isn't an update.
+          newer="$(python3 - "$version" "$current" <<'PY2'
+          import re, sys
+          def key(v):
+              m = re.match(r"^v?(\d+)\.(\d+)\.(\d+)(?:b(\d+))?$", v.strip())
+              if not m:
+                  return None
+              a, b, c, beta = m.groups()
+              return (int(a), int(b), int(c), int(beta) if beta else 10**6)
+          r, cur = key(sys.argv[1]), key(sys.argv[2])
+          print("yes" if r and cur and r > cur else "no")
+          PY2
+          )"
+          if [ "$newer" = "yes" ]; then
+            echo "Bundled card $current, card release $version: newer."
             echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Bundled card $current, card release $version: nothing newer to bundle."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Close an out-of-date pull request
+        if: steps.release.outputs.changed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT: ${{ steps.release.outputs.current }}
+        run: |
+          for n in $(gh pr list --repo "$GITHUB_REPOSITORY" --head update-bundled-card --state open --json number --jq '.[].number'); do
+            gh pr close "$n" --repo "$GITHUB_REPOSITORY" --delete-branch \
+              --comment "Closed automatically: the bundled card ($CURRENT) is already this version or newer."
+          done
 
       - name: Copy the card and set the version
         if: steps.release.outputs.changed == 'true'
