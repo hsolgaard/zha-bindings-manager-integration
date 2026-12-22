@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.20.2]
+
+### Fixed
+
+- Bundles card 1.20.2: "You could help the Zigbee community" recognises your own home's results when Home Assistant
+  is opened over plain http (for example `http://<LAN IP>:8123`), so it no longer asks you to confirm what you already
+  shared; and a request for a binding you already have says to check it and share, not to set it up.
+
 ## [1.20.1]
 
 ### Fixed
