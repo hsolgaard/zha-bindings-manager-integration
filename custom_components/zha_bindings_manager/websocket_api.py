@@ -47,7 +47,7 @@ from .const import (
 from .bindings import norm_ieee, sanitize_stored_bindings
 from .card_frontend import bundled_card_version
 from .options import current_options
-from .installation import async_environment, async_installation_id
+from .installation import async_adopt_installation_id, async_environment, async_installation_id, async_mark_shared
 
 
 def _now_iso() -> str:
@@ -72,6 +72,8 @@ def sanitize_state(state: dict[str, Any]) -> dict[str, Any]:
 def async_register_websocket_commands(hass: HomeAssistant) -> None:
     """Register this integration's websocket commands."""
     websocket_api.async_register_command(hass, websocket_get_capabilities)
+    websocket_api.async_register_command(hass, websocket_adopt_installation_id)
+    websocket_api.async_register_command(hass, websocket_installation_id_shared)
     websocket_api.async_register_command(hass, websocket_unbind)
     websocket_api.async_register_command(hass, websocket_get_state)
     websocket_api.async_register_command(hass, websocket_save_state)
@@ -151,6 +153,7 @@ async def websocket_get_capabilities(
                 "settings_backup": hass.data.get(DOMAIN, {}).get("settings") is not None,
                 "ota_server": True,
                 "evidence_after_change": hass.data.get(DOMAIN, {}).get("evidence") is not None,
+                "adopt_installation_id": True,
             },
             "lqi_thresholds": {"good": opts[OPT_LQI_GOOD], "weak": opts[OPT_LQI_WEAK]},
             # 1.14.0: for community submissions (schema 2).
@@ -158,6 +161,33 @@ async def websocket_get_capabilities(
             "environment": await async_environment(hass),
         },
     )
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/adopt_installation_id",
+        vol.Required("installation_id"): str,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def websocket_adopt_installation_id(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """The card offers the ID it shared under before the integration was
+    installed (1.20.3). Returns {adopted, installation_id[, reason]}."""
+    connection.send_result(msg["id"], await async_adopt_installation_id(hass, msg["installation_id"]))
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/installation_id_shared"})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def websocket_installation_id_shared(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """The card is sharing under the integration's ID: it's kept from now on (1.20.3)."""
+    await async_mark_shared(hass)
+    connection.send_result(msg["id"], {"ok": True})
 
 
 @websocket_api.websocket_command(

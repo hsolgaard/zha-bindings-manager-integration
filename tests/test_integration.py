@@ -107,6 +107,7 @@ async def test_capabilities_report_versions_and_features(hass: HomeAssistant, ha
         "settings_backup": True,
         "ota_server": True,
         "evidence_after_change": True,
+        "adopt_installation_id": True,
     }
 
 
